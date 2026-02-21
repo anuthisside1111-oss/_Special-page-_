@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Page</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      #2e7d32,
+      #2e7d32 40px,
+      #388e3c 40px,
+      #388e3c 80px
+    );
+  font-family: 'Anton', sans-serif;
+}
+
+.container {
+  background: rgba(255,255,255,0.95);
+  padding: 40px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 600px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  border: 6px solid #0d47a1;
+}
+
+.question {
+  font-size: 22px;
+  margin-bottom: 20px;
+  color: #0d47a1;
+}
+
+.note {
+  text-align: left;
+  white-space: pre-line;
+  font-size: 16px;
+  margin-top: 20px;
+  color: #222;
+}
+
+/* Aesthetic Final Note */
+.note.aesthetic {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+  backdrop-filter: blur(8px);
+  line-height: 1.7;
+  font-size: 17px;
+  animation: fadeInNote 1.2s ease forwards;
+}
+
+@keyframes fadeInNote {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+button {
+  padding: 12px 30px;
+  margin: 10px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.yes { background-color: #0d47a1; color: white; }
+.no { background-color: #1565c0; color: white; }
+.next { background-color: #2e7d32; color: white; }
+
+button:hover { transform: scale(1.05); }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div id="question" class="question"></div>
+  <div id="buttons"></div>
+  <div id="note" class="note"></div>
+</div>
+
+<script>
+const content = [
+  { type: "intro" },
+
+  { type: "question", text: "Are you a good boyy?", yesWorks: true, noWorks: false },
+  { type: "question", text: "Are you secretly amazing?", yesWorks: true, noWorks: false },
+  { type: "question", text: "Can anyone resist your charm?", yesWorks: false, noWorks: true },
+  { type: "question", text: "Are you always this cute?", yesWorks: true, noWorks: false },
+  { type: "question", text: "Are you the best?", yesWorks: true, noWorks: false },
+  { type: "task", text: "You owe me a photo in that jersey!!!" }
+];
+
+const finalNote = ` I won’t make this long or overly emotional, because I know that’s not really your thing. But I just wanted to say that you have a presence that stays. The kind that lingers even after conversations end, the kind that quietly makes days better without trying too hard. You might not see it, and you might brush it off like you always do, but that doesn’t change it. Some people are just… unforgettable in the calmest way. And whether you realise it or not, you’re one of them.
+
+You have this ability to make everything brighter just by existing. Your laugh, your random comments, the way you don’t even try but still end up making my day better.
+
+You probably don’t even realise how much happiness you bring. It’s effortless. It’s natural. It’s just you.You will always be that one person who made my life better by just existing .
+
+I genuinely hope everything ahead of you turns out even better than you expect. I hope you win in ways you don’t even see coming. And that photo? It better be a good one — because a little piece of you is staying with me .
+
+— your biggest admirer <3`;
+
+let index = 0;
+const questionDiv = document.getElementById("question");
+const buttonsDiv = document.getElementById("buttons");
+const noteDiv = document.getElementById("note");
+
+function showContent() {
+  noteDiv.innerHTML = "";
+
+  if (index >= content.length) {
+    questionDiv.innerHTML = "";
+    buttonsDiv.innerHTML = "";
+    noteDiv.classList.add("aesthetic");
+    noteDiv.innerText = finalNote;
+    return;
+  }
+
+  const current = content[index];
+
+  // INTRO SCREEN
+  if (current.type === "intro") {
+    questionDiv.innerHTML = `
+      <div style="font-size:24px; margin-bottom:15px;">
+        This is not just a random page.
+      </div>
+      <div style="font-size:18px; opacity:0.8;">
+        It requires honesty.
+      </div>
+    `;
+    buttonsDiv.innerHTML = `<button class="next">Start</button>`;
+    document.querySelector(".next").onclick = () => {
+      index++;
+      showContent();
+    };
+    return;
+  }
+
+  if (current.type === "question") {
+    questionDiv.innerHTML = current.text;
+    buttonsDiv.innerHTML = `<button class="yes">Yes</button><button class="no">No</button>`;
+
+    const yesBtn = document.querySelector(".yes");
+    const noBtn = document.querySelector(".no");
+
+    yesBtn.onclick = () => {
+      if (current.yesWorks) {
+        index++;
+        showContent();
+      } else {
+        alert("Wrong answer 😌");
+      }
+    };
+
+    noBtn.onclick = () => {
+      if (current.noWorks) {
+        index++;
+        showContent();
+      } else {
+        alert("Wrong answer 😌");
+      }
+    };
+  }
+
+  if (current.type === "task") {
+    questionDiv.innerHTML = current.text;
+    buttonsDiv.innerHTML = `<button class="next">Continue</button>`;
+    document.querySelector(".next").onclick = () => {
+      index++;
+      showContent();
+    };
+  }
+}
+
+showContent();
+</script>
+
+</body>
+</html>
